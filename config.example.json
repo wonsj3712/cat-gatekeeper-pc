@@ -1,0 +1,13 @@
+{
+  "active_preset": "standard",
+  "smart_mode": true,
+  "smart_mode_max_defer_count": 3,
+  "smart_mode_defer_minutes": 5,
+  "dismiss_confirm": true,
+  "emergency_hotkey": true,
+  "presets": {
+    "sprint":   {"work_minutes": 25,  "break_minutes": 5},
+    "standard": {"work_minutes": 50,  "break_minutes": 10},
+    "deep":     {"work_minutes": 100, "break_minutes": 10}
+  }
+}

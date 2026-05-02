@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+
+# Project-specific
+config.json
+assets/_cache/
+assets/neko1.webm
+assets/neko2.webm
+assets/nekoicon128.png
+assets/nekoicon16.png
+assets/nekoicon48.png
+assets/nekoicon.ico
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
