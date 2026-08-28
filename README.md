@@ -80,11 +80,15 @@ To toggle just the auto-start without removing the Start Menu entry:
 .\tools\enable_autostart.bat
 ```
 
+You can also enable or disable auto-start at any time from the tray menu using
+**Windows 시작 시 자동 실행**. The checkbox reflects the actual Windows Startup
+shortcut state.
+
 To remove everything: `.\tools\uninstall_shortcuts.bat`.
 
 ## Tray menu
 
-* **Idle**: Start, change preset (Sprint/Standard/Deep), toggle Smart Mode, toggle Dismiss confirmation, open `config.json`, Quit
+* **Idle**: Start, change preset (Sprint/Standard/Deep), toggle Smart Mode, toggle Dismiss confirmation, toggle **Start with Windows**, open `config.json`, Quit
 * **Working**: Stop, jump straight to break
 * **Resting**: Dismiss Cat (asks for confirmation by default)
 * **Deferred** (Smart Mode delay active): force the break anyway

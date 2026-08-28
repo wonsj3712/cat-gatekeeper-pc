@@ -27,6 +27,7 @@ class TrayController(QObject):
     preset_changed = Signal(str)
     smart_mode_toggled = Signal(bool)
     dismiss_confirm_toggled = Signal(bool)
+    startup_toggled = Signal(bool)
     open_config_requested = Signal()
     quit_requested = Signal()
 
@@ -93,6 +94,7 @@ class TrayController(QObject):
         self._add_preset_submenu()
         self._add_smart_mode_action()
         self._add_dismiss_confirm_action()
+        self._add_startup_action()
         self._menu.addSeparator()
 
         cfg_action = QAction("설정 파일 열기", self._menu)
@@ -159,6 +161,14 @@ class TrayController(QObject):
         act = QAction("Dismiss 시 확인 받기", self._menu, checkable=True)
         act.setChecked(bool(self._cfg.get("dismiss_confirm", True)))
         act.toggled.connect(self.dismiss_confirm_toggled.emit)
+        self._menu.addAction(act)
+
+    def _add_startup_action(self) -> None:
+        from startup import is_enabled
+
+        act = QAction("Windows 시작 시 자동 실행", self._menu, checkable=True)
+        act.setChecked(is_enabled())
+        act.toggled.connect(self.startup_toggled.emit)
         self._menu.addAction(act)
 
 

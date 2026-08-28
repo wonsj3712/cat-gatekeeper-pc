@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 import config  # noqa: E402
+import startup  # noqa: E402
 from state import Phase, StateMachine  # noqa: E402
 from tray import TrayController  # noqa: E402
 from overlay import CatOverlay  # noqa: E402
@@ -59,6 +60,7 @@ class App:
         self.tray.preset_changed.connect(self._on_preset_changed)
         self.tray.smart_mode_toggled.connect(self._on_smart_mode_toggled)
         self.tray.dismiss_confirm_toggled.connect(self._on_dismiss_confirm_toggled)
+        self.tray.startup_toggled.connect(self._on_startup_toggled)
         self.tray.open_config_requested.connect(lambda: config.open_in_editor())
         self.tray.quit_requested.connect(self.qt.quit)
 
@@ -107,6 +109,16 @@ class App:
 
     def _on_dismiss_confirm_toggled(self, enabled: bool) -> None:
         config.set_dismiss_confirm(self.cfg, enabled)
+
+    def _on_startup_toggled(self, enabled: bool) -> None:
+        try:
+            startup.set_enabled(enabled)
+        except (OSError, RuntimeError) as exc:
+            self.tray.show_message("Cat Gatekeeper", f"자동 실행 설정 실패: {exc}")
+            self.tray.set_phase(self.state.phase.value)
+            return
+        status = "켜졌습니다" if enabled else "꺼졌습니다"
+        self.tray.show_message("Cat Gatekeeper", f"Windows 자동 실행이 {status}.")
 
     # ---------- state events ----------
     def _on_phase_changed(self, phase: str) -> None:
